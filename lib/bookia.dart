@@ -6,9 +6,13 @@ class Bookia extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: WelcomeScreen(),
-    theme: ThemeData(
-      fontFamily: "DMSerifDisplay"
-    ),);
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: WelcomeScreen(),
+      theme: ThemeData(
+        scaffoldBackgroundColor: Colors.white,
+        fontFamily: "DMSerifDisplay",
+      ),
+    );
   }
 }
