@@ -1,3 +1,5 @@
+import 'package:bookia/core/theme/app_colors.dart';
+import 'package:bookia/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -5,6 +7,40 @@ class WelcomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      body: Container(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            fit: BoxFit.cover,
+            image: Image.asset("assets/images/welcome.png").image,
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 22),
+            child: Column(
+              children: [
+                SizedBox(height: 135),
+                Image.asset("assets/images/splash.png"),
+                SizedBox(height: 28),
+                Text(
+                  "Order Your Book Now!",
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.darkGrey,
+                  ),
+                ),
+                Spacer(),
+                CustomButton(title: "Login"),
+                SizedBox(height: 15),
+                CustomButton(title: "Register", buttonColor: Colors.white),
+                SizedBox(height: 94),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
