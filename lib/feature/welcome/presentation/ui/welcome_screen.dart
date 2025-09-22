@@ -1,6 +1,7 @@
 import 'package:bookia/core/theme/app_colors.dart';
 import 'package:bookia/core/widgets/custom_button.dart';
 import 'package:bookia/feature/auth/presentation/ui/login/login_screen.dart';
+import 'package:bookia/feature/auth/presentation/ui/register/register_screen.dart';
 import 'package:flutter/material.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -43,7 +44,14 @@ class WelcomeScreen extends StatelessWidget {
                   },
                 ),
                 SizedBox(height: 15),
-                CustomButton(title: "Register", buttonColor: Colors.white),
+                CustomButton(title: "Register",
+                onTap: () {
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => RegisterScreen()),
+                    );
+                },
+                 buttonColor: Colors.white),
                 SizedBox(height: 94),
               ],
             ),
